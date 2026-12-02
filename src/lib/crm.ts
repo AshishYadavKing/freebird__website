@@ -126,6 +126,23 @@ export async function getArticles(opts: { category?: string; page?: number; perP
   return data ?? { articles: [], page: 1, last_page: 1, total: 0, categories: [] };
 }
 
+/* ── Transformation stories ──────────────────────────────────────────────── */
+
+/** A member story approved in the CRM and cleared for the website (member's permission recorded). */
+export type TransformationStory = {
+  id: number;
+  title: string;
+  story: string;
+  name: string;
+  weeks: number | null;
+  before_url: string | null;
+  after_url: string | null;
+};
+
+export async function getTransformations(): Promise<TransformationStory[]> {
+  return (await apiGetSafe<TransformationStory[]>("/website/transformations", { revalidate: 300, tags: ["transformations"] })) ?? [];
+}
+
 export async function getArticle(slug: string): Promise<Article | null> {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
   return apiGetSafe<Article>(`/website/articles/${slug}`, { revalidate: 300, tags: ["articles", `article:${slug}`] });
