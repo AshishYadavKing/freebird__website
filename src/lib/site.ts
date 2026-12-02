@@ -42,7 +42,7 @@ export const CLUBS: Club[] = [
     name: "Mississauga",
     match: /mississauga/i,
     address: "U100, 1331 Crestlawn Dr, Mississauga, ON",
-    postal: "L4W 1P8",
+    postal: "L4W 2P9",
     phone: "905 238 1331",
     phoneHref: "tel:+19052381331",
     hours: ["Open & staffed 24/7"],
@@ -50,7 +50,7 @@ export const CLUBS: Club[] = [
     freePass: true,
     tag: "Open 24/7 · Staffed 24/7",
     amenities: ["23,000 sq ft floor", "Custom-built strength equipment", "Group classes room", "Men’s sauna & spa", "Women’s sauna & spa", "Hourly cleaning"],
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=1331+Crestlawn+Dr+Mississauga+ON+L4W+1P8",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=1331+Crestlawn+Dr+Mississauga+ON+L4W+2P9",
     reviewsUrl: "https://www.google.com/search?q=Free+Bird+Gym+Mississauga+reviews",
     page: {
       title: "Mississauga’s best 24/7 gym",
