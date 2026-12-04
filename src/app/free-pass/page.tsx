@@ -16,6 +16,11 @@ export default async function FreePassPage() {
       <PageHero eyebrow="Free pass" title="Try us free for 3 days" image>
         No payment, no pressure. Try Free Bird in Mississauga or Brampton for 3 days — our front desk will contact you to activate your pass.
       </PageHero>
+      <section className="container-site pt-10">
+        <p className="card max-w-3xl border-ember/30 bg-[#FFF7F0] text-ink">
+          <strong>$0 initiation fee</strong> when you join during your free pass or within 14 days after it. Just sign up online with the same phone number or email — the fee comes off automatically.
+        </p>
+      </section>
       <section className="container-site py-16">
         <div className="card max-w-3xl">
           <FreePassForm clubs={clubs} />

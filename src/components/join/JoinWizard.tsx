@@ -23,6 +23,8 @@ type Quote = {
   notice_period_days: number | null;
   agreement: { title: string; kind: string };
   requires_guardian: boolean;
+  /** Free pass offer applied by the CRM ($0 initiation). */
+  offer?: { label: string; saved: number; valid_until: string } | null;
 };
 type Agreement = {
   title: string;
@@ -274,6 +276,11 @@ export function JoinWizard({ clubs, initial, cancelled }: {
           </div>
           {quote ? (
             <>
+              {quote.offer && (
+                <p className="rounded-xl bg-[#FFF1E6] px-4 py-3 text-sm font-semibold text-ink">
+                  🎉 {quote.offer.label} — you save {money(quote.offer.saved, { cents: true })}.
+                </p>
+              )}
               <ul className="flex flex-col gap-2 border-y border-line py-4 text-[15px]">
                 {quote.line_items.map((l) => (
                   <li key={l.label} className="flex justify-between gap-4"><span className="text-ink-soft">{l.label}</span><span>{money(l.amount, { cents: true })}</span></li>
