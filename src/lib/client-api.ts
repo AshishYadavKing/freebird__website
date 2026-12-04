@@ -66,9 +66,19 @@ export function attribution(): Record<string, string> {
   if (typeof window === "undefined") return {};
   const q = new URLSearchParams(window.location.search);
   const out: Record<string, string> = { page: window.location.pathname };
+  // UTM tags from the ad link are kept for the whole visit, so a lead sent from a later page still counts.
+  let saved: Record<string, string> = {};
+  try {
+    saved = JSON.parse(sessionStorage.getItem("fb-utm") ?? "{}");
+  } catch { /* private mode */ }
+  const fromUrl: Record<string, string> = {};
   for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
     const v = q.get(k);
-    if (v) out[k] = v;
+    if (v) fromUrl[k] = v.slice(0, 100);
   }
-  return out;
+  if (Object.keys(fromUrl).length) {
+    saved = fromUrl;
+    try { sessionStorage.setItem("fb-utm", JSON.stringify(saved)); } catch { /* private mode */ }
+  }
+  return { ...out, ...saved };
 }

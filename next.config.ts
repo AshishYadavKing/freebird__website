@@ -35,6 +35,16 @@ const LEGACY: Record<string, string> = {
   "/checkout.php": "/store",
   "/member-login.php": "/app",
   "/member-dashboard.php": "/app",
+  "/member-logout.php": "/app",
+  "/rehab-query.php": "/rehab",
+  "/trial-submit.php": "/free-pass",
+  "/send-message.php": "/contact",
+  "/thankyou.php": "/",
+  "/payment-success.php": "/store",
+  "/payment-cancel.php": "/store",
+  "/membership_payment_success.php": "/join",
+  "/membership_payment_cancel.php": "/join",
+  "/membership-free-pending.php": "/join",
   // Addresses on the current freebirdgym.com (and in Google / Meta ads).
   // Query strings such as gclid and utm_* are kept on redirect.
   "/homepage": "/",
@@ -80,7 +90,13 @@ const nextConfig: NextConfig = {
     dangerouslyAllowLocalIP: ["127.0.0.1", "localhost"].includes(new URL(process.env.FREEBIRD_API_URL ?? "http://127.0.0.1").hostname),
   },
   async redirects() {
-    return Object.entries(LEGACY).map(([source, destination]) => ({ source, destination, permanent: true }));
+    const legacy = Object.entries(LEGACY).map(([source, destination]) => ({ source, destination, permanent: true }));
+    // One address for search engines: www.freebirdgym.com → freebirdgym.com (when SITE_URL is the domain).
+    const site = new URL(process.env.SITE_URL ?? "http://localhost:3000");
+    const www = site.hostname.startsWith("www.") || /^[\d.]+$|^localhost$/.test(site.hostname)
+      ? []
+      : [{ source: "/:path*", has: [{ type: "host" as const, value: `www.${site.hostname}` }], destination: `${site.origin}/:path*`, permanent: true }];
+    return [...www, ...legacy];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

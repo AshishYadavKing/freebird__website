@@ -1,5 +1,6 @@
 "use client";
 
+import { trackPurchase } from "@/lib/track";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -29,7 +30,7 @@ export function OrderStatus({ number }: { number: string }) {
       if (r.status === 404) { setMissing(true); return; }
       if (r.ok && r.data) {
         setOrder(r.data);
-        if (r.data.state === "paid") { cart.clear(); return; }
+        if (r.data.state === "paid") { cart.clear(); trackPurchase(r.data.order_number ?? number, Number(r.data.total ?? 0)); return; }
         if (r.data.state === "expired") return;
       }
       tries += 1;

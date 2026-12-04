@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import { FreeTrialPopup } from "@/components/FreeTrialPopup";
+import { Tracking, UtmCapture } from "@/components/Tracking";
 import { Footer } from "@/components/layout/Footer";
 import { clubOptions, getArticles } from "@/lib/crm";
 import { Header } from "@/components/layout/Header";
@@ -50,6 +51,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <main id="main" className="flex-1">{children}</main>
         <Footer hideArticles={noArticles} />
         <FreeTrialPopup clubs={clubs} />
+        <Tracking />
+        <UtmCapture />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

@@ -8,6 +8,7 @@ import { FormAlert, Honeypot, TextField } from "@/components/forms/Fields";
 import { attribution, getJson, postJson } from "@/lib/client-api";
 import { money } from "@/lib/format";
 import { cart, useCart, type Quote, type ShopOptions } from "@/lib/shop";
+import { CLUBS } from "@/lib/site";
 
 type Address = { street: string; unit: string; city: string; province: string; postal_code: string };
 const EMPTY_ADDRESS: Address = { street: "", unit: "", city: "", province: "ON", postal_code: "" };
@@ -50,6 +51,13 @@ export function CartCheckout() {
     });
   }, [params]);
 
+  // Only our real clubs, shown with their public name and address (CRM branch names may differ;
+  // test branches never appear).
+  const pickupClubs = useMemo(() => (options?.pickup_branches ?? []).flatMap((b) => {
+    const club = CLUBS.find((c) => c.match.test(b.name));
+    return club ? [{ id: b.id, label: `${club.name} — ${club.address}` }] : [];
+  }), [options]);
+
   // Until the buyer picks a club, the CRM suggests one that has everything in stock.
   const pickupBranch = branchId;
   const addressReady = fulfillment === "pickup" || (address.street.trim() && address.city.trim() && /^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(address.postal_code.trim()));
@@ -71,11 +79,17 @@ export function CartCheckout() {
       const r = await postJson<Quote>("shop/quote", JSON.parse(inputKey));
       if (!live) return;
       setQuoting(false);
-      if (r.ok && r.data) { setQuote(r.data); setQuoteError(null); }
+      if (r.ok && r.data) {
+        setQuote(r.data);
+        setQuoteError(null);
+        // The CRM suggested a club that isn't one of ours: pick our first club instead.
+        const pickup = (JSON.parse(inputKey) as { fulfillment: string }).fulfillment === "pickup";
+        if (pickup && !branchId && pickupClubs.length && !pickupClubs.some((c) => c.id === r.data!.branch.id)) setBranchId(pickupClubs[0].id);
+      }
       else { setQuote(null); setQuoteError(Object.values(r.errors)[0] ?? r.message); }
     }, 350);
     return () => { live = false; clearTimeout(t); };
-  }, [inputKey, items.length, addressReady]);
+  }, [inputKey, items.length, addressReady, branchId, pickupClubs]);
 
   async function checkout(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -185,7 +199,7 @@ export function CartCheckout() {
               Pickup club
               <select className="field" value={pickupBranch ?? quote?.branch.id ?? ""} onChange={(e) => setBranchId(Number(e.target.value))}>
                 {!pickupBranch && !quote && <option value="" disabled>Finding a club with your items…</option>}
-                {(options?.pickup_branches ?? []).map((b) => <option key={b.id} value={b.id}>{b.name}{b.address ? ` — ${b.address}` : ""}</option>)}
+                {pickupClubs.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
               </select>
             </label>
           ) : (

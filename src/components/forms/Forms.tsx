@@ -1,5 +1,6 @@
 "use client";
 
+import { trackLead } from "@/lib/track";
 import { CLUBS } from "@/lib/site";
 import { ConsentCheckbox, SelectField, TextArea, TextField } from "./Fields";
 import { LeadForm } from "./LeadForm";
@@ -26,7 +27,7 @@ export function markTrialClaimed() {
   } catch { /* private mode: fine */ }
 }
 
-/** Clubs that offer the free 3-day pass (not the PT-only Brampton studio). */
+/** Clubs that offer the free 3-day pass (CLUBS[].freePass). */
 function passClubs(clubs: ClubOption[]): ClubOption[] {
   return clubs.filter((c) => CLUBS.find((k) => k.match.test(c.label))?.freePass ?? true);
 }
@@ -34,12 +35,12 @@ function passClubs(clubs: ClubOption[]): ClubOption[] {
 export function FreePassForm({ clubs: all, dark = false, onSuccess }: { clubs: ClubOption[]; dark?: boolean; onSuccess?: () => void }) {
   const clubs = passClubs(all);
   return (
-    <LeadForm endpoint="leads/free-pass" submitLabel="Send my free pass" dark={dark} onSuccess={() => { markTrialClaimed(); onSuccess?.(); }}>
+    <LeadForm endpoint="leads/free-pass" submitLabel="Send my free pass" dark={dark} onSuccess={() => { markTrialClaimed(); trackLead("free_pass"); onSuccess?.(); }}>
       {(e) => (
         <>
           <TextField label="Full name" name="full_name" autoComplete="name" required error={e.full_name} />
           <TextField label="Mobile number" name="mobile" type="tel" autoComplete="tel" placeholder="(905) 000-0000" required error={e.mobile} />
-          <TextField label="Email (optional)" name="email" type="email" autoComplete="email" error={e.email} />
+          <TextField label="Email" name="email" type="email" autoComplete="email" required error={e.email} />
           <ClubSelect clubs={clubs} error={e.branch_id} required />
           <div className="sm:col-span-2"><ConsentCheckbox /></div>
           {e.captcha_token && <p className="field-error sm:col-span-2">{e.captcha_token}</p>}

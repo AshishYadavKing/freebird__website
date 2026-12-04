@@ -80,7 +80,7 @@ export const CLUBS: Club[] = [
     phoneHref: "tel:+19054596255",
     hours: ["Mon–Fri 7AM–11PM", "Sat–Sun 9AM–9PM"],
     openNow247: false,
-    freePass: false,
+    freePass: true,
     tag: "Personal training studio",
     amenities: ["1-on-1 coaching", "Rehab & mobility", "Badminton courts", "High Spirits Studio"],
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=284+Orenda+Rd+11+Brampton+ON+L6T+4X6",
