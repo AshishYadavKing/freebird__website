@@ -7,7 +7,7 @@ import { FreePassForm, TRIAL_CLAIMED_KEY, type ClubOption } from "@/components/f
 const DISMISSED_KEY = "fb-free-trial-dismissed";
 const DELAY_MS = 3_000;            // show after 3 s on the site…
 const SNOOZE_DAYS = 14;            // …and not again for 2 weeks after closing it
-const HIDDEN_ON = [/^\/join/, /^\/free-pass/, /^\/bookings/, /^\/privacy/, /^\/terms/, /^\/refund-policy/];
+const HIDDEN_ON = [/^\/join/, /^\/agreement/, /^\/free-pass/, /^\/bookings/, /^\/privacy/, /^\/terms/, /^\/refund-policy/];
 
 function storageGet(key: string): string | null {
   try {
@@ -26,7 +26,7 @@ function suppressed(): boolean {
 
 /**
  * "Try us free for 3 days" pop-up. Opens once per visit after a short delay, or when
- * a desktop visitor moves to leave the page — never on the join / free-pass / legal
+ * a desktop visitor moves to leave the page — never on the join / agreement / free-pass / legal
  * pages, never again after a claim, and not for two weeks after it is closed.
  */
 export function FreeTrialPopup({ clubs }: { clubs: ClubOption[] }) {
