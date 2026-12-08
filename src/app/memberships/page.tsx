@@ -22,7 +22,7 @@ export default async function MembershipsPage() {
   const data: ClubPlansData[] = [];
   for (const { club, branch } of clubs) {
     if (!branch) continue;
-    data.push({ name: club.name, branchId: branch.id, online: branch.online_membership_sales, tiers: tiersOf((await getPlans(branch.id)).membership) });
+    data.push({ name: club.name, branchId: branch.id, online: branch.online_membership_sales, tiers: tiersOf((await getPlans(branch.id)).membership, { freePasses: true }) });
   }
 
   return (
