@@ -87,7 +87,7 @@ export function FreeTrialPopup({ clubs }: { clubs: ClubOption[] }) {
           <h2 id="trial-title" className="h-display mt-1 text-4xl sm:text-5xl">Try Free Bird free for 3 days</h2>
           <ul className="mt-4 grid gap-1.5 text-[15px] text-[#C9D0DC] sm:grid-cols-3">
             <li>✓ No payment needed</li>
-            <li>✓ Mississauga or Brampton</li>
+            <li>✓ Open 24/7 in Mississauga</li>
             <li>✓ $0 initiation if you join</li>
           </ul>
         </div>

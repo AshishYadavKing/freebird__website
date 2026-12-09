@@ -36,7 +36,8 @@ export type Club = {
   };
 };
 
-export const CLUBS: Club[] = [
+/** Every club we have details for, including Brampton (kept here, but off the site for now). */
+const ALL_CLUBS: Club[] = [
   {
     slug: "mississauga",
     name: "Mississauga",
@@ -102,6 +103,12 @@ export const CLUBS: Club[] = [
     },
   },
 ];
+
+/**
+ * Clubs shown on the website. Mississauga only for now (Dec 2026): Brampton isn't ready to
+ * go live. To bring it back, drop the filter (and revert the copy changes made with it).
+ */
+export const CLUBS: Club[] = ALL_CLUBS.filter((c) => c.slug !== "brampton");
 
 export const SITE = {
   name: "Free Bird Gym",

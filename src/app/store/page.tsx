@@ -95,7 +95,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
         <ul className="grid gap-4 rounded-[var(--radius-card)] bg-mist p-6 text-sm text-ink-soft sm:grid-cols-3">
           <li><strong className="block text-ink">Free pickup at your club</strong>Ready at the front desk — we’ll let you know.</li>
           <li><strong className="block text-ink">Secure payment</strong>Card, Apple Pay and Google Pay through Stripe.</li>
-          <li><strong className="block text-ink">Questions?</strong>Call Mississauga 905 238 1331 or Brampton 905 459 6255.</li>
+          <li><strong className="block text-ink">Questions?</strong>Call us at 905 238 1331.</li>
         </ul>
       </section>
     </>

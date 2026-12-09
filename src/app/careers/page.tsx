@@ -4,7 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { clubOptions } from "@/lib/crm";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "Careers", description: "Work at Free Bird Gym — trainers, front desk, rehab and more in Mississauga and Brampton." };
+export const metadata: Metadata = { title: "Careers", description: "Work at Free Bird Gym — trainers, front desk, rehab and more in Mississauga." };
 
 export default async function CareersPage() {
   const clubs = await clubOptions();

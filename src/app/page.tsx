@@ -35,7 +35,7 @@ export default async function Home() {
           <p className="font-display text-lg font-bold uppercase tracking-[0.14em] text-fire-light">{SITE.years} years of building muscle</p>
           <h1 className="h-display max-w-3xl text-6xl sm:text-8xl lg:text-[112px]">Fly with{" "}<br />high spirits.</h1>
           <p className="max-w-xl text-lg text-[#DDE2EA] sm:text-xl">
-            Mississauga’s cleanest 24/7 gym and a personal-training studio in Brampton. Custom-built strength equipment, real coaches, and never an overcrowded floor.
+            Mississauga’s cleanest 24/7 gym. Custom-built strength equipment, real coaches, and never an overcrowded floor.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/free-pass" className="btn-primary !px-7 !py-4 text-lg">Claim your free 3-day pass</Link>
@@ -60,11 +60,14 @@ export default async function Home() {
       {/* Clubs */}
       <section className="container-site py-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="h-section">Two clubs. One membership app.</h2>
-          <p className="max-w-md text-muted">Pick your home club when you join. Book trainers, courts and classes from the Free Bird app.</p>
+          <h2 className="h-section">{clubs.length > 1 ? "Two clubs. One membership app." : "Open 24/7 in Mississauga."}</h2>
+          <p className="max-w-md text-muted">{clubs.length > 1 ? "Pick your home club when you join. Book trainers, courts and classes from the Free Bird app." : "Book trainers and classes and manage your membership from the Free Bird app."}</p>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           {clubs.map(({ club }) => <ClubCard key={club.slug} club={club} />)}
+          {clubs.length === 1 && (
+            <Image src="/images/gym-floor.webp" alt="The Free Bird Mississauga gym floor" width={640} height={480} className="h-full min-h-64 w-full rounded-[20px] object-cover" />
+          )}
         </div>
       </section>
 

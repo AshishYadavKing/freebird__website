@@ -36,7 +36,6 @@ export function Header({ hideArticles = false }: { hideArticles?: boolean }) {
         <div className="container-site flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
           <p className="flex flex-wrap gap-x-5 gap-y-1">
             <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-go" aria-hidden="true" />Mississauga · Open &amp; staffed 24/7</span>
-            <span className="hidden sm:inline">Brampton · Mon–Fri 7AM–11PM · Sat–Sun 9AM–9PM</span>
           </p>
           <p className="flex gap-5">
             <a href="tel:+19052381331" className="hover:text-ink">905 238 1331</a>

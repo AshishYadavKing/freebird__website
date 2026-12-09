@@ -14,7 +14,7 @@ export default async function FreePassPage() {
   return (
     <>
       <PageHero eyebrow="Free pass" title="Try us free for 3 days" image>
-        No payment, no pressure. Try Free Bird in Mississauga or Brampton for 3 days — our front desk will contact you to activate your pass.
+        No payment, no pressure. Try Free Bird Mississauga for 3 days — our front desk will contact you to activate your pass.
       </PageHero>
       <section className="container-site pt-10">
         <p className="card max-w-3xl border-ember/30 bg-[#FFF7F0] text-ink">

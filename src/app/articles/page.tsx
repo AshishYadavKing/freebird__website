@@ -6,7 +6,7 @@ import { getArticles } from "@/lib/crm";
 
 export const metadata: Metadata = {
   title: "Articles — training, nutrition & club news",
-  description: "Training tips, nutrition advice and news from the coaches at Free Bird Gym in Mississauga and Brampton.",
+  description: "Training tips, nutrition advice and news from the coaches at Free Bird Gym in Mississauga.",
 };
 
 export default async function ArticlesPage({ searchParams }: { searchParams: Promise<{ category?: string; page?: string }> }) {

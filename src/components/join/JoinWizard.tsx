@@ -303,7 +303,7 @@ function tierLabel(t: ClubPlansData["tiers"][number]) {
 }
 
 function PlanPicker({ clubs: all, onPick }: { clubs: ClubPlansData[]; onPick: (s: Selection) => void }) {
-  // Only clubs that sell memberships online (Brampton is personal training: free consult first).
+  // Only clubs that sell memberships online.
   const clubs = all.filter((c) => c.online && c.tiers.length > 0);
   const [clubIdx, setClubIdx] = useState(0);
   const club = clubs[clubIdx];
@@ -320,7 +320,7 @@ function PlanPicker({ clubs: all, onPick }: { clubs: ClubPlansData[]; onPick: (s
           </button>
         ))}
       </div>}
-      <p className="text-sm text-muted">Training at Brampton? <Link href="/personal-training#intake" className="font-semibold text-sky underline">Start with a free consultation</Link>.</p>
+      <p className="text-sm text-muted">Looking for personal training? <Link href="/personal-training#intake" className="font-semibold text-sky underline">Start with a free consultation</Link>.</p>
       {!club.online ? (
         <p className="card text-ink-soft">Online sign-up isn’t open at {club.name} yet. Please visit or call the club to join.</p>
       ) : (
