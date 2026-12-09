@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getArticles } from "@/lib/crm";
+import { showPage } from "@/lib/site";
 
 export const revalidate = 3600;
 
@@ -9,7 +10,7 @@ const PAGES = ["", "memberships", "join", "free-pass", "personal-training", "onl
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-  const pages: MetadataRoute.Sitemap = PAGES.map((p) => ({
+  const pages: MetadataRoute.Sitemap = PAGES.filter((p) => showPage(`/${p}`)).map((p) => ({
     url: `${base}/${p}`,
     changeFrequency: "weekly",
     priority: p === "" ? 1 : p === "memberships" ? 0.9 : 0.6,

@@ -1,7 +1,7 @@
 "use client";
 
 import { trackLead } from "@/lib/track";
-import { CLUBS } from "@/lib/site";
+import { BRAMPTON_LIVE, CLUBS } from "@/lib/site";
 import { ConsentCheckbox, SelectField, TextArea, TextField } from "./Fields";
 import { LeadForm } from "./LeadForm";
 
@@ -50,7 +50,7 @@ export function FreePassForm({ clubs: all, dark = false, onSuccess }: { clubs: C
   );
 }
 
-const REASONS = ["Membership", "Personal training", "Rehab", "Badminton", "Billing", "General question"];
+const REASONS = ["Membership", "Personal training", "Rehab", ...(BRAMPTON_LIVE ? ["Badminton"] : []), "Billing", "General question"];
 
 export function ContactForm({ clubs }: { clubs: ClubOption[] }) {
   return (

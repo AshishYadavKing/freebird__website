@@ -110,6 +110,16 @@ const ALL_CLUBS: Club[] = [
  */
 export const CLUBS: Club[] = ALL_CLUBS.filter((c) => c.slug !== "brampton");
 
+export const BRAMPTON_LIVE = CLUBS.some((c) => c.slug === "brampton");
+
+/** Services that are only at Brampton (badminton courts, the podcast studio): hidden with it. */
+const BRAMPTON_ONLY = ["/badminton", "/high-spirits-studio"];
+
+/** Whether a link to this page belongs on the site right now. */
+export function showPage(href: string): boolean {
+  return BRAMPTON_LIVE || !BRAMPTON_ONLY.includes(href);
+}
+
 export const SITE = {
   name: "Free Bird Gym",
   short: "Free Bird",
@@ -134,7 +144,7 @@ export const NAV = [
   { href: "/locations", label: "Locations" },
   { href: "/articles", label: "Articles" },
   { href: "/about", label: "About" },
-];
+].filter((l) => showPage(l.href));
 
 export function clubForBranchName(name: string): Club | undefined {
   return CLUBS.find((c) => c.match.test(name));

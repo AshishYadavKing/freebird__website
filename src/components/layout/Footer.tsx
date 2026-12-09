@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/forms/Forms";
 import { SocialLinks } from "@/components/Social";
-import { CLUBS, SITE } from "@/lib/site";
+import { CLUBS, SITE, showPage } from "@/lib/site";
 
 const LINKS = [
   { href: "/about", label: "About" },
@@ -16,7 +16,7 @@ const LINKS = [
   { href: "/calorie-calculator", label: "Calorie calculator" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
-];
+].filter((l) => showPage(l.href));
 
 export function Footer({ hideArticles = false }: { hideArticles?: boolean }) {
   const links = hideArticles ? LINKS.filter((l) => l.href !== "/articles") : LINKS;
