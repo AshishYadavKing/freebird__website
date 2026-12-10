@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AppStoreButtons } from "@/components/AppStoreButtons";
 import { PageHero } from "@/components/PageHero";
 
-export const metadata: Metadata = { title: "The Free Bird app", description: "Check in with your QR code, book trainers and classes, track workouts and shop — all in the Free Bird app." };
+export const metadata: Metadata = { title: "The Free Bird app", description: "Check in with your QR code, book trainers and courts, track workouts and shop — all in the Free Bird app." };
 
 const FEATURES = ["QR check-in at the door", "Book personal trainers", "Workouts & progress tracking", "Meal plans & food diary", "Shop & order history", "Manage your membership"];
 

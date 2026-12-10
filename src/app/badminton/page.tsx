@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { FacilityBooking } from "@/components/booking/FacilityBooking";
 import { PageHero } from "@/components/PageHero";
 import { getClubs, getFacilities } from "@/lib/crm";
-import { BRAMPTON_LIVE } from "@/lib/site";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
@@ -12,7 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default async function BadmintonPage() {
-  if (!BRAMPTON_LIVE) redirect("/"); // the courts are at Brampton, which is off the site for now
   const clubs = await getClubs();
   const withCourts = [];
   for (const c of clubs) {

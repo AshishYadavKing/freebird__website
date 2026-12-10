@@ -6,7 +6,7 @@ import { clubOptions } from "@/lib/crm";
 import { CLUBS, SITE } from "@/lib/site";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "Contact us", description: "Call, email or message Free Bird Gym in Mississauga." };
+export const metadata: Metadata = { title: "Contact us", description: "Call, email or message Free Bird Gym in Mississauga and Brampton." };
 
 export default async function ContactPage() {
   const clubs = await clubOptions();

@@ -1,16 +1,15 @@
 import type { MetadataRoute } from "next";
 import { getArticles } from "@/lib/crm";
-import { showPage } from "@/lib/site";
 
 export const revalidate = 3600;
 
 const PAGES = ["", "memberships", "join", "free-pass", "personal-training", "online-training", "rehab", "badminton",
-  "high-spirits-studio", "transformations", "locations", "mississauga", "about", "articles", "corporate", "careers", "contact", "store", "app",
+  "high-spirits-studio", "transformations", "locations", "mississauga", "brampton", "about", "articles", "corporate", "careers", "contact", "store", "app",
   "calorie-calculator", "privacy", "terms", "refund-policy"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-  const pages: MetadataRoute.Sitemap = PAGES.filter((p) => showPage(`/${p}`)).map((p) => ({
+  const pages: MetadataRoute.Sitemap = PAGES.map((p) => ({
     url: `${base}/${p}`,
     changeFrequency: "weekly",
     priority: p === "" ? 1 : p === "memberships" ? 0.9 : 0.6,

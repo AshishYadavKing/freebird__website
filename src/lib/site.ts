@@ -36,8 +36,7 @@ export type Club = {
   };
 };
 
-/** Every club we have details for, including Brampton (kept here, but off the site for now). */
-const ALL_CLUBS: Club[] = [
+export const CLUBS: Club[] = [
   {
     slug: "mississauga",
     name: "Mississauga",
@@ -104,22 +103,6 @@ const ALL_CLUBS: Club[] = [
   },
 ];
 
-/**
- * Clubs shown on the website. Mississauga only for now (Dec 2026): Brampton isn't ready to
- * go live. To bring it back, drop the filter (and revert the copy changes made with it).
- */
-export const CLUBS: Club[] = ALL_CLUBS.filter((c) => c.slug !== "brampton");
-
-export const BRAMPTON_LIVE = CLUBS.some((c) => c.slug === "brampton");
-
-/** Services that are only at Brampton (badminton courts, the podcast studio): hidden with it. */
-const BRAMPTON_ONLY = ["/badminton", "/high-spirits-studio"];
-
-/** Whether a link to this page belongs on the site right now. */
-export function showPage(href: string): boolean {
-  return BRAMPTON_LIVE || !BRAMPTON_ONLY.includes(href);
-}
-
 export const SITE = {
   name: "Free Bird Gym",
   short: "Free Bird",
@@ -144,7 +127,7 @@ export const NAV = [
   { href: "/locations", label: "Locations" },
   { href: "/articles", label: "Articles" },
   { href: "/about", label: "About" },
-].filter((l) => showPage(l.href));
+];
 
 export function clubForBranchName(name: string): Club | undefined {
   return CLUBS.find((c) => c.match.test(name));

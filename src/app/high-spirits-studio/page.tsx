@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { StudioRequestForm } from "@/components/forms/ExtraForms";
 import { PageHero } from "@/components/PageHero";
 import { GoogleReviews } from "@/components/Social";
-import { BRAMPTON_LIVE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "High Spirits Studio — podcast studio for rent",
@@ -30,7 +28,6 @@ const STEPS = [
 ];
 
 export default function StudioPage() {
-  if (!BRAMPTON_LIVE) redirect("/"); // the studio is at Brampton, which is off the site for now
   return (
     <>
       <PageHero eyebrow="High Spirits Studio" title="Rent our podcast studio" image>

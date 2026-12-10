@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { ClubPage } from "@/components/club/ClubPage";
 import { PtIntakeForm } from "@/components/forms/ExtraForms";
 import { clubOptions } from "@/lib/crm";
@@ -12,8 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BramptonPage() {
-  const club = CLUBS.find((c) => c.slug === "brampton");
-  if (!club) redirect("/locations"); // Brampton is off the site for now (see CLUBS)
+  const club = CLUBS.find((c) => c.slug === "brampton")!;
   const clubs = await clubOptions();
   const here = clubs.find((c) => club.match.test(c.label));
   return (

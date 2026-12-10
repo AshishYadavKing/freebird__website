@@ -15,9 +15,9 @@ const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Free Bird Gym — 24/7 gym in Mississauga", template: "%s · Free Bird Gym" },
+  title: { default: "Free Bird Gym — 24/7 gym in Mississauga & personal training in Brampton", template: "%s · Free Bird Gym" },
   description:
-    "Mississauga’s cleanest 24/7 gym. Memberships, personal training, rehab and a free 3-day pass.",
+    "Mississauga’s cleanest 24/7 gym and a personal-training studio in Brampton. Memberships, personal training, rehab, badminton courts and a free 3-day pass.",
   openGraph: { type: "website", siteName: SITE.name, locale: "en_CA", images: ["/images/gym-floor.webp"] },
   icons: { icon: "/favicon.ico" },
 };

@@ -4,7 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { clubOptions } from "@/lib/crm";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "Corporate memberships", description: "Group gym memberships for your team in Mississauga. One invoice, team rates." };
+export const metadata: Metadata = { title: "Corporate memberships", description: "Group gym memberships for your team in Mississauga and Brampton. One invoice, team rates." };
 
 const OFFER = [
   "State-of-the-art equipment", "24/7 access to the facility", "Customized fitness programs", "Fitness challenges and events",

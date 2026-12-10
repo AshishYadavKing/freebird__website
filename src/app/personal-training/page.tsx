@@ -12,7 +12,7 @@ import { fullPlanLabel } from "@/lib/plans";
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Personal training",
-  description: "1-on-1 personal training in Mississauga. Custom workouts, diet guidance and weekly progress reviews. Book a free consultation.",
+  description: "1-on-1 personal training in Mississauga and Brampton. Custom workouts, diet guidance and weekly progress reviews. Book a free consultation.",
 };
 
 const INCLUDED = ["Customized workout plan", "Diet & nutrition guidance", "One-on-one coaching", "Progress tracking & weekly reviews", "Injury prevention & safe training", "Motivation & accountability"];
