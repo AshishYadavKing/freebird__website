@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   description:
     "Mississauga’s cleanest 24/7 gym and a personal-training studio in Brampton. Memberships, personal training, rehab, badminton courts and a free 3-day pass.",
   openGraph: { type: "website", siteName: SITE.name, locale: "en_CA", images: ["/images/gym-floor.webp"] },
-  icons: { icon: "/favicon.ico" },
 };
 
 export const viewport: Viewport = { themeColor: "#0A0D14" };
