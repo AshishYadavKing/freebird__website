@@ -320,7 +320,10 @@ function PlanPicker({ clubs: all, onPick }: { clubs: ClubPlansData[]; onPick: (s
           </button>
         ))}
       </div>}
-      <p className="text-sm text-muted">Training at Brampton? <Link href="/personal-training#intake" className="font-semibold text-sky underline">Start with a free consultation</Link>.</p>
+      <div className="flex flex-col items-start gap-3">
+        <p className="text-lg font-bold">Looking for personal training?</p>
+        <Link href="/personal-training#intake" className="btn-primary">Start with a free consultation</Link>
+      </div>
       {!club.online ? (
         <p className="card text-ink-soft">Online sign-up isn’t open at {club.name} yet. Please visit or call the club to join.</p>
       ) : (
