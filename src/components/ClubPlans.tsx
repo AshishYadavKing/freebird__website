@@ -23,7 +23,8 @@ export function ClubPlans({ clubs }: { clubs: ClubPlansData[] }) {
         </div>
       )}
 
-      {!club.online && (
+      {/* A PT-only club (memberships off in Branch Master) gets the consultation card below instead. */}
+      {!club.online && club.tiers.length > 0 && (
         <p className="mx-auto max-w-xl rounded-xl border border-line bg-mist px-4 py-3 text-center text-sm text-ink-soft">
           Online sign-up isn’t open at {club.name} yet — visit or call the club to join.
         </p>
