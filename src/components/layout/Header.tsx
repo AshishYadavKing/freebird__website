@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { openPtIntake } from "@/components/PtIntakeModal";
 import { CartButton } from "@/components/shop/CartButton";
 import { NAV } from "@/lib/site";
 
@@ -55,7 +56,7 @@ export function Header({ hideArticles = false }: { hideArticles?: boolean }) {
             {nav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}
-                  className={`nav-link block px-3 py-2 transition-colors duration-300 ${path.startsWith(n.href) ? "font-bold text-ember" : "hover:text-ember"}`}>
+                  className={`nav-link block px-2 py-2 transition-colors duration-300 xl:px-3 ${path.startsWith(n.href) ? "font-bold text-ember" : "hover:text-ember"}`}>
                   {n.label}
                 </Link>
               </li>
@@ -64,8 +65,10 @@ export function Header({ hideArticles = false }: { hideArticles?: boolean }) {
 
           <div className="flex items-center gap-2">
             <CartButton compact hideWhenEmpty />
-            <Link href="/app" className="btn-secondary hidden !min-h-10 !py-2 sm:inline-flex">Member app</Link>
-            <Link href="/join" className="btn-primary !min-h-10 !py-2">Join now</Link>
+            {/* The member app stays one tap away in the top bar ("Get the app"). */}
+            <Link href="/app" className="btn-secondary hidden !min-h-10 !py-2 2xl:inline-flex">Member app</Link>
+            <button type="button" onClick={openPtIntake} className="btn-secondary hidden whitespace-nowrap !min-h-10 !py-2 sm:inline-flex">Personal training</button>
+            <Link href="/join" className="btn-primary whitespace-nowrap !min-h-10 !py-2">Join now</Link>
             <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border-2 border-ink lg:hidden">
@@ -85,6 +88,7 @@ export function Header({ hideArticles = false }: { hideArticles?: boolean }) {
                   <Link href={n.href} className="block py-3 text-lg font-semibold">{n.label}</Link>
                 </li>
               ))}
+              <li><button type="button" onClick={() => { setOpenOn(null); openPtIntake(); }} className="block w-full py-3 text-left text-lg font-semibold text-ember">Personal training: free consultation</button></li>
               <li><Link href="/free-pass" className="block py-3 text-lg font-semibold text-ember">Free 3-day pass</Link></li>
               <li><Link href="/contact" className="block py-3 text-lg font-semibold">Contact</Link></li>
             </ul>

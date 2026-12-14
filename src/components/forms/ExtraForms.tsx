@@ -143,7 +143,7 @@ const STEP_REQUIRED: Record<number, Record<string, string>> = {
   4: {},
 };
 
-export function PtIntakeForm({ clubs, defaultClub }: { clubs: ClubOption[]; defaultClub?: number }) {
+export function PtIntakeForm({ clubs, defaultClub, onSuccess }: { clubs: ClubOption[]; defaultClub?: number; onSuccess?: () => void }) {
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
@@ -195,7 +195,7 @@ export function PtIntakeForm({ clubs, defaultClub }: { clubs: ClubOption[]; defa
       ...attribution(),
     });
     setBusy(false);
-    if (res.ok) { setDone(true); return; }
+    if (res.ok) { setDone(true); onSuccess?.(); return; }
     setErrors(res.errors);
     setMessage(Object.keys(res.errors).length ? "Please check your details." : res.message);
     if (res.errors.full_name || res.errors.email || res.errors.mobile) setStep(0);

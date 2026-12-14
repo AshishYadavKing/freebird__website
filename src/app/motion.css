@@ -133,6 +133,8 @@ dialog.fx {
     overlay 520ms var(--ease-out) allow-discrete, display 520ms var(--ease-out) allow-discrete;
 }
 dialog.fx[open] { opacity: 1; transform: none; }
+/* Chrome focuses the dialog itself on open; no ring around the whole pop-up (its buttons keep theirs). */
+dialog.fx:focus-visible { outline: none; }
 @starting-style { dialog.fx[open] { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); } }
 dialog.fx::backdrop {
   background-color: rgb(10 13 20 / 0);

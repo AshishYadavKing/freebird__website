@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/forms/Forms";
+import { PtIntakeButton } from "@/components/PtIntakeModal";
 import { SocialLinks } from "@/components/Social";
 import { CLUBS, SITE } from "@/lib/site";
 
@@ -26,6 +27,7 @@ export function Footer({ hideArticles = false }: { hideArticles?: boolean }) {
         <div className="flex flex-col gap-4">
           <Image src="/images/logo.png" alt="Free Bird" width={120} height={80} className="h-14 w-auto self-start" />
           <p>Strength, wellness and transformation, powered by certified trainers.</p>
+          <PtIntakeButton className="btn-primary self-start">Personal training</PtIntakeButton>
           <SocialLinks className="text-ink-text" />
         </div>
         {CLUBS.map((c) => (

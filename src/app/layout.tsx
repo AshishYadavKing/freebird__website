@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import { FreeTrialPopup } from "@/components/FreeTrialPopup";
+import { PtIntakeModal } from "@/components/PtIntakeModal";
 import { Tracking, UtmCapture } from "@/components/Tracking";
 import { Footer } from "@/components/layout/Footer";
 import { clubOptions, getArticles } from "@/lib/crm";
 import { Header } from "@/components/layout/Header";
+import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { CLUBS, SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -49,7 +51,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Header hideArticles={noArticles} />
         <main id="main" className="flex-1">{children}</main>
         <Footer hideArticles={noArticles} />
+        <MobileCtaBar />
         <FreeTrialPopup clubs={clubs} />
+        <PtIntakeModal clubs={clubs} />
         <Tracking />
         <UtmCapture />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
