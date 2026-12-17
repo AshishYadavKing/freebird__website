@@ -88,8 +88,6 @@ export function TransformationSlider() {
         ))}
       </div>
 
-      <p className="mt-5 text-center text-sm text-subtle">Individual results vary.</p>
-
       {/* Lightbox */}
       {active !== null && (
         <div

@@ -67,7 +67,6 @@ export default async function TransformationsPage() {
                     {s.weeks ? ` · ${s.weeks} weeks` : ""}
                   </p>
                   <p className="whitespace-pre-line text-[15px] text-ink-soft">{s.story}</p>
-                  <p className="text-sm text-subtle">Individual results vary.</p>
                 </div>
               </article>
             ))}
@@ -81,7 +80,6 @@ export default async function TransformationsPage() {
           <h2 className="h-section">Your transformation starts with one conversation.</h2>
           <p className="lead max-w-xl text-muted">A free consult, a plan built around your body and your food, and a coach who checks in every week.</p>
           <Link href="/personal-training#consult" className="btn-primary">Book your free consultation →</Link>
-          <p className="text-sm text-subtle">Individual results vary and depend on consistency with training and nutrition.</p>
         </div>
       </section>
     </>
