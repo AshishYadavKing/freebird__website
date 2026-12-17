@@ -2,17 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { TransformationSlider } from "@/components/TransformationSlider";
 import { getTransformations } from "@/lib/crm";
 
 export const metadata: Metadata = { title: "Transformations", description: "Real results from Free Bird members." };
 export const revalidate = 300;
 
-// Gym photos already on the site. Member stories below come from the CRM (Marketing → Stories),
-// once staff approve a story and record the member's permission to show it on the website.
-const PHOTOS: { img: string; alt: string }[] = [
-  { img: "/images/transformation-1.webp", alt: "Member before-and-after transformation, front, side and back views" },
-  { img: "/images/transformation-2.webp", alt: "Member before-and-after transformation" },
-];
+// Member stories below come from the CRM (Marketing → Stories), once staff approve a
+// story and record the member's permission to show it on the website. The slider above
+// uses the gym's supplied transformation photos in /public/images/transformations.
 
 export default async function TransformationsPage() {
   const stories = await getTransformations();
@@ -51,13 +49,8 @@ export default async function TransformationsPage() {
         </section>
       )}
 
-      <section className="container-site grid gap-6 py-16 md:grid-cols-2">
-        {PHOTOS.map((s) => (
-          <figure key={s.img} className="card !p-4">
-            <Image src={s.img} alt={s.alt} width={640} height={640} className="w-full rounded-[14px] object-cover" />
-            <figcaption className="mt-3 text-sm text-muted">Individual results vary.</figcaption>
-          </figure>
-        ))}
+      <section className="container-site py-16">
+        <TransformationSlider />
       </section>
       <section className="container-site pb-20">
         <Link href="/personal-training#consult" className="btn-primary">Start your transformation</Link>
