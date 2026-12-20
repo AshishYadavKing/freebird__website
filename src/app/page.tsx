@@ -113,7 +113,6 @@ export default async function Home() {
             <p className="eyebrow">Real transformations</p>
             <h2 className="h-section">We deliver what we promise.</h2>
             <p className="lead">Personal coaching, a plan built for your body, and weekly check-ins that keep you on track.</p>
-            <p className="text-sm text-subtle">Individual results vary.</p>
             <div className="flex flex-wrap gap-3">
               <Link href="/transformations" className="btn-secondary">See transformations</Link>
               <Link href="/personal-training" className="btn-secondary">Start with a free consult</Link>

@@ -11,6 +11,12 @@ export type ApiResult<T = unknown> = {
   errors: Record<string, string>;
 };
 
+/** The CRM names fields after its database columns; say what visitors see on the form. */
+function friendly(text: string): string {
+  if (/^The branch id field is required/i.test(text)) return "Please choose a club.";
+  return text.replace(/\bbranch id\b/gi, "club").replace(/\bbranch_id\b/gi, "club");
+}
+
 async function parse<T>(res: Response): Promise<ApiResult<T>> {
   let body: { status?: boolean; message?: string; data?: T; errors?: Record<string, string[]> } = {};
   try {
@@ -19,7 +25,7 @@ async function parse<T>(res: Response): Promise<ApiResult<T>> {
     // ignore
   }
   const errors: Record<string, string> = {};
-  for (const [k, v] of Object.entries(body.errors ?? {})) errors[k] = Array.isArray(v) ? v[0] : String(v);
+  for (const [k, v] of Object.entries(body.errors ?? {})) errors[k] = friendly(Array.isArray(v) ? v[0] : String(v));
 
   const ok = res.ok && body.status !== false;
   const fallback =
@@ -27,7 +33,8 @@ async function parse<T>(res: Response): Promise<ApiResult<T>> {
       : res.status >= 500 ? "Something went wrong on our side. Please try again."
         : "Please check the form and try again.";
 
-  return { ok, status: res.status, message: body.message ?? (ok ? "Done." : fallback), data: body.data, errors };
+  const message = body.message ? friendly(body.message) : ok ? "Done." : fallback;
+  return { ok, status: res.status, message, data: body.data, errors };
 }
 
 export async function postJson<T = unknown>(path: string, payload: Record<string, unknown>): Promise<ApiResult<T>> {
