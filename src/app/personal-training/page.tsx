@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { TransformationCollage } from "@/components/TransformationCollage";
 import { ConsultationBooking } from "@/components/booking/ConsultationBooking";
 import { PtIntakeForm } from "@/components/forms/ExtraForms";
 import { GoogleReviews } from "@/components/Social";
@@ -39,7 +39,7 @@ export default async function PersonalTrainingPage() {
             ))}
           </ul>
         </div>
-        <Image src="/images/transformation-2.webp" alt="Member progress with a Free Bird coach" width={520} height={520} className="w-full max-w-[520px] flex-1 basis-[360px] rounded-[20px] object-cover" />
+        <TransformationCollage photos={[1, 12, 30, 44]} className="w-full max-w-[520px] flex-1 basis-[360px]" />
       </section>
 
       {ptTiers.length > 0 && ptClub?.branch && (

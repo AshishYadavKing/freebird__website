@@ -1,13 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-
-// 58 transformation photos supplied by the gym. Files live in
-// /public/images/transformations/transformation-01.jpg … transformation-58.jpg
-const PHOTOS = Array.from({ length: 58 }, (_, i) => {
-  const n = String(i + 1).padStart(2, "0");
-  return `/images/transformations/transformation-${n}.jpg`;
-});
+import { useState } from "react";
+import { TRANSFORMATION_PHOTOS as PHOTOS } from "@/lib/transformations";
+import { TransformationLightbox } from "./TransformationLightbox";
 
 // Split across three rows that scroll in alternating directions.
 const ROWS: { photos: string[]; dir: "left" | "right"; speed: number }[] = [
@@ -19,23 +14,6 @@ const ROWS: { photos: string[]; dir: "left" | "right"; speed: number }[] = [
 export function TransformationSlider() {
   const [active, setActive] = useState<number | null>(null);
 
-  const close = useCallback(() => setActive(null), []);
-
-  // Close the lightbox on Escape, and lock background scroll while open.
-  useEffect(() => {
-    if (active === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowRight") setActive((i) => (i === null ? i : (i + 1) % PHOTOS.length));
-      if (e.key === "ArrowLeft") setActive((i) => (i === null ? i : (i - 1 + PHOTOS.length) % PHOTOS.length));
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [active, close]);
 
   return (
     <div>
@@ -88,32 +66,7 @@ export function TransformationSlider() {
         ))}
       </div>
 
-      {/* Lightbox */}
-      {active !== null && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/92 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Transformation photo"
-          onClick={close}
-        >
-          <button
-            type="button"
-            onClick={close}
-            aria-label="Close"
-            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-          >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>
-          </button>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={PHOTOS[active]}
-            alt={`Free Bird member transformation ${active + 1}`}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[88vh] max-w-[92vw] rounded-[14px] object-contain shadow-[var(--shadow-lift)]"
-          />
-        </div>
-      )}
+      {active !== null && <TransformationLightbox index={active} onChange={setActive} onClose={() => setActive(null)} />}
 
       <style>{`
         .marquee-track { animation-duration: var(--speed, 60s); animation-timing-function: linear; animation-iteration-count: infinite; }

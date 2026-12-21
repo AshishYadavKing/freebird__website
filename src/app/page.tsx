@@ -1,4 +1,5 @@
 import { GoogleReviews } from "@/components/Social";
+import { TransformationCollage } from "@/components/TransformationCollage";
 import Image from "next/image";
 import Link from "next/link";
 import { ClubCard } from "@/components/ClubCard";
@@ -108,7 +109,8 @@ export default async function Home() {
       {/* Transformation */}
       <section className="border-t border-line bg-mist">
         <div className="container-site flex flex-wrap items-center gap-12 py-20">
-          <Image src="/images/transformation-1.webp" alt="A Free Bird member’s before-and-after transformation" width={560} height={560} className="w-full max-w-[560px] flex-1 basis-[420px] rounded-[20px] object-cover" />
+          {/* A group of members rather than one person's photo; tap to browse them all. */}
+          <TransformationCollage photos={[4, 9, 17, 23]} className="w-full max-w-[560px] flex-1 basis-[420px]" />
           <div className="flex flex-1 basis-[420px] flex-col gap-5">
             <p className="eyebrow">Real transformations</p>
             <h2 className="h-section">We deliver what we promise.</h2>
